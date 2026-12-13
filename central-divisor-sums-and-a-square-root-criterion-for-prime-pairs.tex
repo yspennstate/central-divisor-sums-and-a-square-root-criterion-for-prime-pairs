@@ -72,7 +72,7 @@ logarithmic weight cut off exactly at \(\sqrt X\), without a smoothing
 parameter.
 
 The same exponent and logarithmic factor occur in Ford's work on
-integers with a divisor in a given interval~\cite{Ford}. An estimate
+integers with a divisor in a given interval~\cite{Ford}, and Ford, Gabdullin and Pratt~\cite{FGP} studied integers with many divisors in a dyadic interval. An estimate
 for the occurrence of a divisor alone does not control the size of
 a signed sum when several divisors lie in the interval. Here the signs
 enter through a product on the Fourier side. Two different weights
@@ -86,7 +86,7 @@ Zhang~\cite{Zhang}. For a prescribed difference the parity problem remains;
 see Friedlander and Iwaniec~\cite{FI} for the parity barrier in sieve
 methods. Signed correlations of the M\"obius function at two shifts are
 controlled with logarithmic averaging by Tao~\cite{Tao}, using the
-short interval theorem of Matom\"aki and Radziwi\l\l~\cite{MR}; the
+short interval theorem of Matom\"aki and Radziwi\l\l~\cite{MR} and its averaged two-point form due to Matom\"aki, Radziwi\l\l\ and Tao~\cite{MRT}; the
 divisor structure behind Ford's estimate is treated in the book of Hall
 and Tenenbaum~\cite{HT}.
 Our unconditional estimates isolate a signed moment whose cancellation
@@ -874,8 +874,8 @@ where now \(f(x)=F_{H/L}(1/2-x)\) for \(x\ge-1\), extended smoothly
 to vanish below \(-2\) by a fixed cutoff. For fixed \(\eta\)
 these functions form a bounded smooth family.
 
-The only prime distribution input is the classical Bombieri--Vinogradov
-theorem, in the level of distribution formulation discussed
+The only prime distribution input is the Bombieri--Vinogradov
+theorem~\cite{Bombieri,Vinogradov}, in the level of distribution formulation discussed
 in~\cite{Polymath}. The prime counting form we use is that for fixed
 \(0<\theta<1/2\) and \(A>0\),
 \[
@@ -1054,7 +1054,7 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the twin prime conjecture was taken, and directed the work of the agents.
-Results known before this work are those of Ford, Maynard, Polymath, Bombieri and Vinogradov, and the author, as cited; the improved central divisor estimate with its uniform square root criterion and its proof are new. Over a hundred AI
+Results known before this work are those of Ford~\cite{Ford}, Ford, Gabdullin and Pratt~\cite{FGP}, Maynard~\cite{Maynard}, Polymath~\cite{Polymath}, Bombieri~\cite{Bombieri}, Vinogradov~\cite{Vinogradov}, Tao~\cite{Tao}, Matom\"aki, Radziwi\l\l\ and Tao~\cite{MRT}, and the author~\cite{T01}; the improved central divisor estimate with its uniform square root criterion and its proof are new. Over a hundred AI
 agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
 the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
@@ -1065,14 +1065,11 @@ The human author directed and authorized the release of this paper, stands behin
 and any remaining error, and assumes full and sole scholarly responsibility.
 
 \begin{thebibliography}{99}
+\bibitem[B]{Bombieri} E.~Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965), 201--225. \url{https://doi.org/10.1112/S0025579300005313}.
 \bibitem[F]{Ford} K.~Ford, \emph{The distribution of integers with a divisor in a given interval},
 Ann. of Math. (2) \textbf{168} (2008), 367--433.
 \url{https://doi.org/10.4007/annals.2008.168.367}.
-\bibitem[M]{Maynard} J.~Maynard, \emph{Small gaps between primes},
-Ann. of Math. (2) \textbf{181} (2015), 383--413.
-\url{https://doi.org/10.4007/annals.2015.181.1.7}, arXiv:1311.4600.
-\bibitem[P]{Polymath} D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
-Res. Math. Sci. \textbf{1} (2014), article 12, arXiv:1407.4897.
+\bibitem[FGP]{FGP} K.~Ford, M.~R.~Gabdullin and K.~Pratt, \emph{Integers with many divisors in a dyadic interval}, arXiv:2611.15534.
 \bibitem[FI]{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. \textbf{57},
 Amer. Math. Soc., Providence, RI, 2010. \url{https://doi.org/10.1090/coll/057}.
 \bibitem[GPY]{GPY} D.~A.~Goldston, J.~Pintz and C.~Y.~Y\i ld\i r\i m, \emph{Primes in tuples I},
@@ -1081,12 +1078,19 @@ Ann. of Math. (2) \textbf{170} (2009), 819--862. \url{https://doi.org/10.4007/an
 of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70. \url{https://doi.org/10.1007/BF02403921}.
 \bibitem[HT]{HT} R.~R.~Hall and G.~Tenenbaum, \emph{Divisors}, Cambridge Tracts in Math. \textbf{90}, Cambridge Univ.
 Press, 1988. \url{https://doi.org/10.1017/CBO9780511566004}.
+\bibitem[M]{Maynard} J.~Maynard, \emph{Small gaps between primes},
+Ann. of Math. (2) \textbf{181} (2015), 383--413.
+\url{https://doi.org/10.4007/annals.2015.181.1.7}, arXiv:1311.4600.
 \bibitem[MR]{MR} K.~Matom\"aki and M.~Radziwi\l\l, \emph{Multiplicative functions in short intervals},
 Ann. of Math. (2) \textbf{183} (2016), 1015--1056. \url{https://doi.org/10.4007/annals.2016.183.3.6}.
+\bibitem[MRT]{MRT} K.~Matom\"aki, M.~Radziwi\l\l\ and T.~Tao, \emph{An averaged form of Chowla's conjecture}, Algebra Number Theory \textbf{9} (2015), 2167--2196. \url{https://doi.org/10.2140/ant.2015.9.2167}.
+\bibitem[P]{Polymath} D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
+Res. Math. Sci. \textbf{1} (2014), article 12, arXiv:1407.4897.
 \bibitem[S]{T01} Y.~Shmalo, \emph{A central divisor estimate and a criterion for twin primes}, Zenodo, 2026.
 \url{https://doi.org/10.5281/zenodo.25154155}.
 \bibitem[T]{Tao} T.~Tao, \emph{The logarithmically averaged Chowla and Elliott conjectures for two-point
 correlations}, arXiv:1509.05422.
+\bibitem[V]{Vinogradov} A.~I.~Vinogradov, \emph{The density hypothesis for Dirichlet $L$-series}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 903--934.
 \bibitem[Z]{Zhang} Y.~Zhang, \emph{Bounded gaps between primes}, Ann. of Math. (2) \textbf{179} (2014), 1121--1174.
 \url{https://doi.org/10.4007/annals.2014.179.3.7}.
 \bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
