@@ -1,0 +1,1099 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\ifdefined\cref\else
+  \def\refkindlem{Lemma}
+  \def\refkindprop{Proposition}
+  \def\refkindthm{Theorem}
+  \def\refkindcor{Corollary}
+  \def\refwithkind#1:#2\relax{\csname refkind#1\endcsname~\ref{#1:#2}}
+  \newcommand{\cref}[1]{\refwithkind#1\relax}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Central divisor sums and a square root criterion for prime pairs}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(L=\log X\) and \(1\le |h|\le X/2\). On integers \(X<m\le2X\)
+with \(m-h\) prime we bound the sum of the absolute values of smooth
+M\"obius divisor sums of height \(H\) and logarithmic width \(H\)
+centered at \(\sqrt X\). For \(1\le H\le L/10\) the bound is of order
+at most
+\[
+ \frac{|h|}{\varphi(|h|)}\frac XL
+ (H/L)^\delta(1+\log(L/H))^{-3/2},\qquad
+ \delta=1-\frac{1+\log\log 2}{\log 2}.
+\]
+For even shifts we deduce a criterion for the prime pair asymptotic
+using the signed mean of a logarithmic divisor sum cut off exactly at
+\(\sqrt X\). The required cancellation, including the case \(h=2\),
+remains open.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 11N05, 11N35, 11N37.
+
+\noindent\textit{Keywords.} prime pairs, twin primes, M\"obius function, divisors in intervals, Liouville function.
+
+\section{Introduction}
+Let \(m-h\) be prime, with \(X<m\le 2X\). We study how well a short
+divisor sum multiplied by a parity factor recognizes primality of \(m\).
+For \(h=2\) this gives a criterion for the twin prime asymptotic.
+The estimates allow the shift to vary with \(X\).
+
+The expected count of prime pairs with a given even difference is the
+conjecture of Hardy and Littlewood~\cite{HL}.
+For \(h=2\), Theorems 1 and 2 of the author's earlier paper~\cite{T01}
+give a central estimate with power \(3/50\) for
+\(\sqrt{\log X}\le H\le(\log X)/10\) and a parity approximation for
+fixed \(H/\log X\).
+Splitting according to the total number of large prime factors loses
+information about the scales on which divisors cluster.
+We instead average over the position of the divisor interval by expanding
+the logarithm of a divisor into its prime contributions. This allows us to
+choose where to stop using a second moment according to the counts of
+prime factors at all preceding scales. We obtain the larger exponent
+\(\delta=1-(1+\log\log 2)/\log 2\), an additional logarithmic saving,
+and uniformity down to \(H=1\). We also obtain a criterion with a
+logarithmic weight cut off exactly at \(\sqrt X\), without a smoothing
+parameter.
+
+The same exponent and logarithmic factor occur in Ford's work on
+integers with a divisor in a given interval~\cite{Ford}. An estimate
+for the occurrence of a divisor alone does not control the size of
+a signed sum when several divisors lie in the interval. Here the signs
+enter through a product on the Fourier side. Two different weights
+for counting prime factors lead to the same bound for a path of partial
+counts. This is what allows us to retain the logarithmic factor.
+
+The bounded gap results of Maynard~\cite{Maynard} and
+Polymath~\cite{Polymath} concern the existence of a pair among several
+shifts, building on Goldston, Pintz and Y\i ld\i r\i m~\cite{GPY} and
+Zhang~\cite{Zhang}. For a prescribed difference the parity problem remains;
+see Friedlander and Iwaniec~\cite{FI} for the parity barrier in sieve
+methods. Signed correlations of the M\"obius function at two shifts are
+controlled with logarithmic averaging by Tao~\cite{Tao}, using the
+short interval theorem of Matom\"aki and Radziwi\l\l~\cite{MR}; the
+divisor structure behind Ford's estimate is treated in the book of Hall
+and Tenenbaum~\cite{HT}.
+Our unconditional estimates isolate a signed moment whose cancellation
+would give the expected prime pair count. We do not establish that cancellation.
+
+\subsection{Statements}
+
+All logarithms are natural unless a base is indicated. Letters \(p,q\)
+denote primes. Write \(\mu\) for the M\"obius function,
+\(\lambda(m)=(-1)^{\Omega(m)}\) for the Liouville function, where
+\(\Omega\) counts prime factors with multiplicity, \(\Lambda\) for the
+von Mangoldt function, \(\tau\) for the divisor count and \(\varphi\)
+for Euler's totient. For large \(X\) and an integer \(h\) set
+\[
+ L=\log X,\quad 1\le |h|\le X/2,\quad K(h)=\frac{|h|}{\varphi(|h|)},
+ \quad
+ \mathcal M_h=\{m\in\mathbb N:X<m\le2X,\ m-h\text{ prime}\}.
+\]
+Put
+\[
+ a=\frac1{\log 2},\qquad v=\frac a2,\qquad
+ \delta=1-a+a\log a,\qquad
+ R(t)=\frac{t^\delta}{(1+\log(1/t))^{3/2}}\quad(0<t\le1).
+\]
+In particular \(0.086<\delta<0.087\). These inequalities follow,
+for example, by using
+\[
+ \left|\log x-2\sum_{j=0}^{5}\frac{z^{2j+1}}{2j+1}\right|
+ \le \frac{2|z|^{13}}{13(1-z^2)},\qquad z=\frac{x-1}{x+1},
+\]
+first at \(x=2\) and then at the endpoints of
+\(1.44269<a<1.44270\). The bound follows by summing the tail of
+the power series, and \(1-x+x\log x\) increases for \(x>1\).
+
+\begin{theorem}\label{thm:central}
+For smooth \(f\) supported on \([-2,2]\), uniformly for
+\(1\le H\le L/10\) and all the indicated shifts,
+\begin{equation}\label{eq:central}
+ \sum_{m\in\mathcal M_h}
+ \left|\sum_{d\mid m}\mu(d)H f\left(\frac{\log d-L/2}{H}\right)\right|
+ \ll_f K(h)\frac XL R(H/L).
+\end{equation}
+If the sum is restricted to \(m\) divisible by the square of a prime,
+the right hand side can be divided by \(H\).
+Both bounds are uniform on families with the given support and
+uniform bounds on every derivative, including order zero.
+\end{theorem}
+
+For even \(h\) write
+\[
+ \mathfrak S_h=
+ 2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+ \prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2},
+ \qquad \Pi_h(X)=\#\{m\in\mathcal M_h:m\text{ prime}\}.
+\]
+Fix an even smooth function \(\psi\) equal to one on \([-1,1]\) and
+zero outside \([-2,2]\). For \(t_+=\max(t,0)\), put
+\begin{equation}\label{eq:short}
+ F_H(t)=t_+(1-\psi(t/H)),\qquad
+ A_H(m)=\sum_{d\mid m}\mu(d)F_H(L/2-\log d).
+\end{equation}
+Only \(d<\sqrt X e^{-H}\) contribute.
+
+\begin{theorem}\label{thm:sign}
+Suppose \(h\) is even and \(\sigma\) is either \(\lambda\) or \(\mu\).
+Uniformly for \(1\le H\le L/10\) and \(2\le |h|\le X/2\),
+\begin{equation}\label{eq:approx}
+ \frac L{X\mathfrak S_h}
+ \sum_{m\in\mathcal M_h}|\Lambda(m)-(1-\sigma(m))A_H(m)|
+ \ll_\psi R(H/L).
+\end{equation}
+Moreover, for a constant \(C_\psi\) and a uniform \(o(1)\) as \(X\to\infty\),
+\begin{equation}\label{eq:criterion}
+ \left|\frac{L^2\Pi_h(X)}{X\mathfrak S_h}-1+
+ \frac L{X\mathfrak S_h}\sum_{m\in\mathcal M_h}\sigma(m)A_H(m)\right|
+ \le C_\psi R(H/L)+o(1).
+\end{equation}
+Consequently, along any such sequence of even shifts and any
+\(H=o(L)\) in range, \(\Pi_h(X)\sim \mathfrak S_h X/L^2\)
+if and only if the normalized signed moment in \eqref{eq:criterion}
+tends to zero.
+\end{theorem}
+
+\begin{corollary}\label{cor:exact}
+For the same shifts and either choice of \(\sigma\), set
+\[
+ A_0(m)=\sum_{\substack{d\mid m\\d<\sqrt X}}\mu(d)\log\frac{\sqrt X}d .
+\]
+Equations \eqref{eq:approx} and \eqref{eq:criterion} hold with \(A_0\)
+in place of \(A_H\) and \(R(1/L)\) in place of \(R(H/L)\).
+In particular
+\[
+ \Pi_2(X)\sim\mathfrak S_2 X/L^2
+ \quad\Longleftrightarrow\quad
+ \sum_{m\in\mathcal M_2}\sigma(m)
+ \sum_{\substack{d\mid m\\d<\sqrt X}}\mu(d)\log\frac{\sqrt X}d=o(X/L).
+\]
+\end{corollary}
+
+The absolute value in \eqref{eq:approx} also permits arbitrary selections
+from \(\mathcal M_h\) with the same bound on the total error.
+
+\section{Removing the largest prime}
+
+\subsection{Prime sums}
+
+The product of primes in \((n,2n]\) divides
+\(\binom{2n}{n}\le4^n\). Summing over dyadic intervals gives
+\begin{equation}\label{eq:cheb}
+ \sum_{p\le x}\log p\ll x,\qquad
+ \sum_{p\le x}\frac{\log p}p\ll\log(2x)\qquad(x\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:cos}
+For \(1\le A\le B\) and \(t\in\mathbb R\) we have
+\begin{equation}\label{eq:cos}
+ \sum_{\log p\le B}\frac1p=\log B+O(1),\qquad
+ \sum_{A<\log p\le B}\frac{\cos(t\log p)}p\ge -C(1+\log\log(3+|t|))
+\end{equation}
+with an absolute constant \(C\).
+\end{lemma}
+
+\begin{proof}
+For \(T\ge1\), the Euler product for the Riemann zeta function gives
+\begin{equation}\label{eq:zeta}
+ \sum_{\log p\le T}\frac{\cos(t\log p)}p
+ =\log|\zeta(1+1/T-it)|+O(1).
+\end{equation}
+Indeed, replacing the cutoff by \(p^{-1/T}\) on all primes costs
+\(O(1)\) below \(e^T\) by \eqref{eq:cheb} and \(1-e^{-y}\le y\) for
+\(y\ge0\). Each band \(jT<\log p\le(j+1)T\), \(j\ge1\), costs
+\(O(e^{-j})\) by \eqref{eq:cheb}. Higher powers in the logarithm
+of the product are absolutely bounded.
+
+For \(\Re s>1\) near one we have \(\zeta(s)=1/(s-1)+O(1)\).
+Indeed, subtracting the integral over \([1,\infty)\) from the sum for
+\(x^{-s}\) costs at most \(\int_1^\infty |s|x^{-1-\Re s}\,dx\).
+For sufficiently small fixed \(c>0\)
+and \(|t|\le c\), the right side of \eqref{eq:zeta} is therefore
+\(\log(T/(1+T|t|))+O(1)\), treating bounded \(T\) by the prime sum itself.
+This gives the first formula at zero and the lower bound by subtraction
+since \(T/(1+T|t|)\) increases with \(T\).
+
+For \(|t|\ge c\), \(s=\beta+it\), \(1<\beta\le2\), put
+\(J=\log(3+|t|)\) and \(M=\lceil(2+|t|)^2\rceil\). We have
+\[
+ |\zeta(s)|\ll_c J,\qquad |\zeta'(s)|\ll_c J^2 .
+\]
+The sums below \(M\) cost \(O(\log M)\) and \(O((\log M)^2)\),
+respectively. The integral from \(M\) to infinity is
+\(M^{1-s}/(s-1)\), which together with its \(s\)-derivative costs
+\(O_c(1+\log M)\). The errors on replacing the tails by these integrals
+are \(O((1+|t|)(1+\log M)/M)\), by integrating the absolute
+\(x\)-derivatives of \(x^{-s}\) and \(-(\log x)x^{-s}\) from \(M\)
+to infinity. Now applying \(3+4\cos x+\cos(2x)\ge0\) to each prime
+power in the logarithm of the Euler product gives
+\[
+ \zeta(\beta)^3|\zeta(\beta+it)|^4|\zeta(\beta+2it)|\ge1.
+\]
+Thus \(|\zeta(1+\eta+it)|\gg_c\eta^{3/4}J^{-1/4}\) for
+\(0<\eta\le1\). For \(0<\eta<\eta_0=bJ^{-12}\), compare at \(\eta_0\) by
+the derivative bound. The change is \(O_c(bJ^{-10})\) while the lower
+bound there is of order \(b^{3/4}J^{-37/4}\).
+Choosing \(b>0\) small enough gives \(|\zeta(1+\eta+it)|\gg_c J^{-37/4}\)
+uniformly in \(\eta\). Hence the logarithm of the modulus is
+\(O_c(1+\log J)\) in absolute value. Subtracting \eqref{eq:zeta}
+at \(A,B\) proves the lemma.
+\end{proof}
+
+\subsection{An upper sieve and a probability measure}
+
+\begin{lemma}\label{lem:sieve}
+For large \(N\) and integers \(r\ge1,\ h\ne0\), the number of primes
+\(N<q\le2N\) for which \(rq-h\) is prime and exceeds \(N^{1/20}\) is
+\[
+ \ll K(h)\frac r{\varphi(r)}\frac N{(\log N)^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(D=N^{1/20}\). At odd primes \(p\le D\) coprime to \(rh\)
+exclude the residues \(0,h/r\) modulo \(p\), and at the other odd
+primes up to \(D\) exclude only zero. The primes counted in the lemma
+avoid all exclusions. Write \(\nu(p)\) for the number of excluded
+classes, \(g(p)=\nu(p)/p\), \(b(p)=g(p)/(1-g(p))\), and extend
+multiplicatively to squarefree products of the sieving primes.
+All sums in this proof are over such products unless indicated otherwise.
+Set
+\[
+ J=\sum_{d\le D} b(d),\qquad
+ w_d g(d)=J^{-1}\sum_{\substack{j\le D\\ d\mid j}}
+                  \mu(j/d)\mu(j)b(j).
+\]
+Then \(w_1=1\), \(w_d=0\) for \(d>D\) and \(|w_d|\le1/g(d)\le d\).
+For each integer in \((N,2N]\) square the sum of \(w_d\) over \(d\)
+for which that integer is excluded at every prime of \(d\).
+The square equals one on survivors. By the Chinese remainder theorem
+the sum of squares is
+\[
+ N\sum_{d,e\le D}w_dw_e g([d,e])+O(D^6),
+\]
+where brackets denote least common multiple. The counting error for each
+pair before weighting is at most \(\nu([d,e])\le de\).
+Since \(1/g(n)=\sum_{j\mid n}1/b(j)\), the quadratic form is
+\[
+ \sum_{j\le D}\frac1{b(j)}
+   \left(\sum_{\substack{d\le D\\j\mid d}} w_d g(d)\right)^2
+ =\sum_{j\le D}\frac{b(j)}{J^2}=\frac1J
+\]
+by M\"obius inversion.
+
+For small fixed \(c>0\), expand \(\prod_{2<p\le D^c}(1+b(p))\).
+With the weights \(b(d)\) in the expansion normalized to sum to one,
+the mean of \(\log d\) is \(\sum_{2<p\le D^c}g(p)\log p\ll c\log D\)
+by \eqref{eq:cheb}. Thus at least half the mass contributes to \(J\)
+for suitable \(c\). With two classes everywhere the product is
+\(\gg(\log D)^2\) by \eqref{eq:cos}. At \(p\mid rh\) the change
+is by the ratio
+\[
+ \frac{p-2}{p-1}=(1-1/p)\left(1-\frac1{(p-1)^2}\right).
+\]
+The second factors have positive product over all odd primes. This gives
+\(J\gg(\log D)^2\varphi(r)/(rK(h))\), which suffices.
+\end{proof}
+
+Discard \(m\) with all prime factors at most \(e^{\sqrt L}\), and those
+divisible by the square of a larger prime. For large \(Y\), \eqref{eq:cheb},
+\eqref{eq:cos} and \(e^t-1\ll t\) on \([0,1]\) give
+\begin{equation}\label{eq:tilt}
+ \sum_{\log p\le Y}\frac{p^{1/Y}-1}p\ll1,\qquad
+ \prod_{\log p\le Y}(1-p^{-1+1/Y})^{-1}\asymp Y.
+\end{equation}
+Weighting by \((2X/m)^{1-1/\sqrt L}\) bounds the size of the first set by
+\(O(X\sqrt L e^{-\sqrt L})\). Summing over squares bounds the size of the
+second by \(O(Xe^{-\sqrt L})\). Their total cost with any weight
+\(O(L\tau(m))\) is \(O_A(X/L^A)\) for every fixed \(A>0\) by
+Cauchy--Schwarz and \(\sum_{m\le2X}\tau(m)^2\ll XL^3\).
+Indeed \((j+1)^2\le\binom{j+3}3\) at prime exponent \(j\), so the
+number of ordered four-factor decompositions majorizes \(\tau^2\).
+Counting the last factor leaves three harmonic sums.
+
+Write each remaining \(m=qr\) with \(q\) its largest prime factor,
+so \(q\nmid r\). Group these integers by
+\begin{equation}\label{eq:bands}
+ Y/2<\log q\le Y,\qquad Y=2^{-j}\log(2X)\ge\sqrt L,\quad j=0,1,\ldots .
+\end{equation}
+In a band give integers \(r\) with prime factors at most \(e^Y\)
+probability proportional to
+\begin{equation}\label{eq:law}
+ \frac r{\varphi(r)}r^{-1+1/Y}.
+\end{equation}
+Write \(\mathbb P,\mathbb E\) for probability and expectation in this law.
+The normalizing sum is \(\asymp Y\) by \eqref{eq:tilt} since the totient
+ratio changes the local factors by ratios \(1+O(p^{-2+1/Y})\).
+The prime exponents \(B_p\) are independent. For \(\log p\le Y\),
+geometric summation and \eqref{eq:tilt} give
+\begin{equation}\label{eq:local}
+ \begin{split}
+ b_p=\mathbb P(B_p>0)&=p^{-1+1/Y}+O(p^{-2+2/Y}),\qquad
+ 1-b_p\gg1,\\
+ \sum_{\log p\le Y}|b_p-1/p|&\ll1,\qquad
+ \mathbb P(B_p\ge l)\ll p^{-l(1-1/Y)}\quad(l\ge1).
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{lem:transfer}
+For nonnegative \(V\) the sum of \(V(r)\) over retained \(m\in\mathcal M_h\)
+in one band \eqref{eq:bands} is
+\begin{equation}\label{eq:transfer}
+ \ll K(h)\frac XY e^{-L/Y}\mathbb E V(r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each \(r\) occurring in this band we have \(N=X/r\),
+\(\log N>Y/2-\log 2\), \(r\ge Xe^{-Y}\), and \(rq-h>X/2>N^{1/20}\).
+Apply \cref{lem:sieve} before enlarging the sum. The bound is
+\[
+ \ll K(h)\frac X{Y^2}\sum_r \frac r{\varphi(r)}\frac{V(r)}r .
+\]
+Insert \(1\le e^{1-L/Y}r^{1/Y}\), extend to the support of \eqref{eq:law}
+and normalize.
+\end{proof}
+
+\section{A bound for paths of partial counts}
+
+We first give an elementary probability estimate. The use of a Poisson
+process below is independent of the law \eqref{eq:law}.
+
+\begin{lemma}\label{lem:ballot}
+Let \(S_i\) be the sum of the first \(i\) independent Poisson variables
+of mean one, minus \(i\), and \(S_0=0\). For integers \(n,b,c\ge0\),
+\begin{equation}\label{eq:ballot}
+ \Pr\left(\max_{0\le i\le n}S_i\le b,\ S_n=b-c\right)
+ \ll \frac{(1+b)(1+c)}{(1+n)^{3/2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(W=S\) or \(W=-S\) we first show that the probability of staying
+at or below \(b\) up to time \(k\) is \(O((1+b)/\sqrt{1+k})\).
+Suppose \(k\ge1\), put \(M=\lceil\sqrt k\rceil\) and assume \(b<M\),
+since otherwise this is trivial. Stop at time \(\tau\), the first exit
+from \((-M,b+1)\) or time \(k\), whichever comes first.
+Given the past and an exit on the next step in either specified direction,
+the overshoot has bounded first and second moments. In the direction of
+unbounded jumps this follows for a Poisson variable \(P\) of mean one from
+\(\Pr(P\ge l+d)\le\Pr(P\ge l)/d!\) for integers \(l,d\ge0\), by termwise
+comparison of the series. In the other direction the jumps are at most one.
+
+Summing the conditional mean and variance identities up to this bounded
+stopping time gives \(\mathbb E W_\tau=0\) and
+\(\mathbb E W_\tau^2=\mathbb E\tau\). The first bounds the probability of
+a lower exit by \((b+O(1))/M\), since the expected positive part is at
+most \(b+O(1)\). Together the two identities give
+\[
+ \mathbb E\tau=M(b+1)-\mathbb E[(M+W_\tau)(b+1-W_\tau)]\ll M(b+1).
+\]
+Indeed the product is nonnegative without exit, and the expected negative
+part on exit is \(O(M+b+1)\) by the overshoot estimates.
+Survival below the upper boundary costs at most the probability of
+lower exit plus \(\mathbb E\tau/k\), as required.
+
+Take \(k=\lfloor n/3\rfloor\). On the event in \eqref{eq:ballot},
+the walk on the first \(k\) steps stays at or below \(b\).
+The walk with reversed, negated increments from the last \(k\) steps
+has values \(S_{n-i}-S_n\le c\) for \(0\le i\le k\).
+These two requirements are independent. Given the outer blocks, the
+middle \(n-2k\) increments must give one specified sum. A Poisson variable
+of mean \(t\) has each atom bounded by
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}e^{-t(1-\cos x)}\,dx\ll(1+t)^{-1/2}
+\]
+by Fourier inversion and \(1-\cos x\gg x^2\) on this interval.
+The three bounds give \eqref{eq:ballot}.
+\end{proof}
+
+\begin{lemma}\label{lem:pack}
+Partition a finite set of primes into \(n\) ordered bins. Give the
+primes nonnegative weights \(t_p\). Suppose for each \(0\le i\le n\)
+the sum of weights in the last \(i\) bins is at most \(i+B\), where
+\(B\ge0\). For a subset of primes let \(w_i\) count the chosen primes
+in the first \(i\) bins. For integers \(b,c\ge0\), the sum of
+\(\prod_{p\ {\rm chosen}}t_p\) over subsets satisfying
+\[
+ w_i\le i+b\quad(0\le i\le n),\qquad w_n=n+b-c
+\]
+is at most
+\begin{equation}\label{eq:pack}
+ C e^{n+\lceil B\rceil}
+ \frac{(1+b)(1+c+\lceil B\rceil)}{(1+n)^{3/2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Place disjoint intervals of lengths \(t_p\) consecutively, in reverse
+bin order, starting at zero in \([0,n+\lceil B\rceil]\).
+For a rate-one Poisson process require one point in each chosen interval
+and none elsewhere in this whole range. The events for distinct subsets
+are disjoint, and the probability for a subset is
+\(e^{-n-\lceil B\rceil}\prod_{p\ {\rm chosen}}t_p\).
+Count the points from right to left in unit intervals.
+The first \(i\) time units contain at most \(w_i\) points for \(i\le n\),
+since bins \(i+1,\ldots,n\) fit in the leftmost
+\(n-i+\lceil B\rceil\) units. For times beyond \(n\) the total count is
+at most \(n+b\). The centered count therefore stays at or below \(b\) at
+integer times and ends at \(b-c-\lceil B\rceil\).
+Apply \cref{lem:ballot} with length \(n+\lceil B\rceil\) and deficit
+\(c+\lceil B\rceil\).
+\end{proof}
+
+\section{Divisor sums averaged over their position}
+
+For the rest of the proof expectations refer to \eqref{eq:law}.
+Use either of the two choices
+\[
+ u_d(r)=\log d\qquad\text{or}\qquad u_d(r)=\log(r/d).
+\]
+For \(H\ge1\) and smooth \(g\) supported on a fixed interval \([-C,C]\), put
+\[
+ G_r(x)=\sum_{d\mid r}\mu(d)g(u_d(r)/H-x),\qquad
+ U(Y,H)=
+ \begin{cases}
+ H^{-1}(Y/H)R(H/Y),&Y\ge H,\\
+ Y^{-1},&Y<H .
+ \end{cases}
+\]
+Norms are with respect to Lebesgue measure on \(\mathbb R\).
+We use \(\widehat g(u)=\int_{\mathbb R}g(x)e^{-iux}\,dx\).
+For either choice of \(u_d\) the Fourier transform of \(G_r\) has modulus
+\begin{equation}\label{eq:fourier}
+ |\widehat g(-u)|\prod_{p\mid r}|1-e^{iu\log p/H}|.
+\end{equation}
+For complementary divisors the translation by \((\log r)/H\)
+has no effect on the modulus.
+
+\begin{proposition}\label{prop:space}
+Uniformly for \(Y\) in \eqref{eq:bands} and \(H\ge1\),
+\begin{equation}\label{eq:space}
+ \mathbb E\|G_r\|_1\ll_g U(Y,H),\qquad
+ \mathbb E[{\bf1}_{\mu(r)=0}\|G_r\|_1]\ll_g H^{-1} U(Y,H).
+\end{equation}
+Both bounds hold for each fixed derivative in \(x\), with constants
+uniform for bounded smooth families on the given support.
+\end{proposition}
+
+\subsection{Small primes}
+
+Put \(H_0=\min(H,Y)\) and let \(r_0\) contain the full prime powers of \(r\)
+with \(\log p\le H_0\). Define
+\[
+ T_0=\sup_{u\in\mathbb R}\frac1{(1+|u|)^4}
+              \prod_{p\mid r_0}\min(2,|u|\log p/H).
+\]
+Then
+\begin{equation}\label{eq:small}
+ \mathbb E[(1+\log r_0/H)T_0]\ll 1/H_0.
+\end{equation}
+Indeed for fixed \(u\) the logarithm of the expectation of the product
+is at most
+\[
+ -\sum_{\log p\le H_0} b_p+
+ \sum_{\log p\le H_0} b_p\min(2,|u|\log p/H).
+\]
+By \eqref{eq:cos} and \eqref{eq:local} the first signed sum is
+\(-\log H_0+O(1)\). In the second split at
+\(\log p=H_0/(1+|u|)\). The lower part is \(O(1)\) by
+\eqref{eq:cheb} and \(b_p\ll1/p\), and the upper part is at most
+\(2\log(1+|u|)+O(1)\) by \eqref{eq:cos} and \eqref{eq:local}.
+If the split is below one this last bound follows from the full sum of
+\(2b_p\). Omitting any one prime changes the logarithmic upper bound
+by \(O(1)\). To insert \(\log r_0/H\) expand in prime exponents.
+At the chosen prime the local factor is at most two and
+\(\mathbb E B_p=\sum_{l\ge1}\mathbb P(B_p\ge l)\ll 1/p\).
+Thus the total extra cost is bounded by \eqref{eq:cheb}.
+The product increases with \(|u|\), so for the supremum sum the bounds
+at \(|u|=1,2,4,\ldots\) with weights \(O(|u|^{-4})\). This proves
+\eqref{eq:small}.
+
+For \(Y\le H\), Fourier inversion and \eqref{eq:fourier} give
+\(\|G_r\|_\infty\ll_g T_0\), since \(r=r_0\) and \(\widehat g\)
+is rapidly decreasing. The support has length at most
+\(2C+\log r_0/H\), giving the first estimate of \eqref{eq:space}
+in this range.
+
+\subsection{Counts of the remaining primes}
+
+For \(Y>H\) let \(n=\lceil\log_2(Y/H)\rceil\) and take the ordered bins
+\[
+ 2^{i-1}H<\log p\le\min(2^iH,Y),\qquad 1\le i\le n.
+\]
+A prime is present when it divides \(r\). In any segment of \(k\)
+successive bins ending at bin \(j\), let \(W_i\) count the distinct
+primes present in the first \(i\) bins of the segment, and set \(W=W_k\).
+Let \(r_*\) be the part of \(r\) from the segment, including full powers,
+and put
+\[
+ P_*(u)=\prod_{p\mid r_*}(1-e^{iu\log p/H}),\qquad
+ E(k,b,c)=\{W_i\le i+b\ (0\le i\le k),\ W=k+b-c\}.
+\]
+Here \(b,c\) are nonnegative integers. Empty segments have \(r_*=1\)
+and count zero.
+
+\begin{lemma}\label{lem:segment}
+For \(E=E(k,b,c)\) and \(D(k,b,c)=2^{k(a-1)}(1+b)(1+c)(1+k)^{-3/2}\)
+we have, with an absolute \(C_1\),
+\begin{equation}\label{eq:segment}
+ \begin{split}
+ \mathbb E\left[{\bf1}_E a^W\left(1+\frac{\log r_*}{2^jH}\right)\right]
+ &\ll D(k,b,c),\\
+ \mathbb E[{\bf1}_E v^W |P_*(u)|^2]
+ &\ll (\log(3+|u|))^{C_1}D(k,b,c).
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The estimates are immediate for an empty segment. Otherwise the probability
+of no primes present is \(\prod(1-b_p)\asymp 2^{-k}\), with product over
+the segment. Indeed \(\sum b_p=k\log 2+O(1)\) by \eqref{eq:cos}
+and \eqref{eq:local}, including the possible truncation of the last bin,
+and \(\sum b_p^2\ll1\). Factor out this probability from the expectations.
+
+For the first bound use \(1+x\ll e^{x/4}\) for \(x\ge0\).
+The resulting weight per present prime is
+\[
+ t_p=a\sum_{l\ge1}p^{l/(4\cdot 2^jH)}
+                    \frac{\mathbb P(B_p=l)}{1-b_p}.
+\]
+We have \(\sum|t_p-a/p|\ll1\). Without the exponential insertion this
+follows from \eqref{eq:local} and \(\sum b_p^2\ll1\).
+For \(l=1\) the change is \(O((\log p)/(p2^jH))\), summable by
+\eqref{eq:cheb}. The terms for \(l\ge2\) have bounded sum even with
+the insertion, since \(2^jH\ge2\) and \(1-1/Y-1/(4\cdot 2^jH)\ge3/4\)
+for large \(Y\). Thus any last \(i\) bins in the segment have total
+weight at most \(i+O(1)\), since \(a\log 2=1\).
+
+For the second bound the weights are
+\[
+ t_p=v\frac{b_p}{1-b_p}|1-e^{iu\log p/H}|^2 .
+\]
+Replacing \(b_p/(1-b_p)\) by \(1/p\) costs \(O(1)\) in total.
+Now \(2v=a\), and \eqref{eq:cos} at \(t=u/H\) shows that the last \(i\)
+bins have total weight at most \(i+C_2(1+\log\log(3+|u|))\) for an absolute
+\(C_2\). Apply \cref{lem:pack} in each case, restoring the factor
+\(O(2^{-k})\). Since \(2^{-k}e^k=2^{k(a-1)}\), and the extra dependence
+in \eqref{eq:pack} is at most a power of \(\log(3+|u|)\), this gives
+\eqref{eq:segment}.
+\end{proof}
+
+\subsection{Splitting at a maximum}
+
+\begin{proof}[Proof of \cref{prop:space}]
+It remains to obtain the unrestricted estimate for \(Y>H\) and then
+the square restriction in both ranges.
+Let \(w_i\) count the distinct primes present in the first \(i\) bins
+starting from bin one, \(w_0=0\). Take an index \(j\) maximizing
+\(w_i-i\) over \(0\le i\le n\), and write
+\[
+ b=w_j-j,\qquad c=n+b-w_n.
+\]
+Both are nonnegative. The first \(j\) bins satisfy \(E(j,b,0)\),
+and the last \(k=n-j\) satisfy \(E(k,0,c)\), since
+\(w_{j+i}-w_j\le i\). We sum upper bounds over all such \(j,b,c\),
+allowing multiple counts in case of ties.
+
+Write \(r_*\) for the part from the first \(j\) bins. Each prime
+from the last \(k\) bins gives a difference of two translates in
+\(G_r\), in either choice of \(u_d\). By the triangle inequality,
+\[
+ \|G_r\|_1\le2^{w_n-w_j}\|G_{r_0r_*}\|_1.
+\]
+For fixed indices the two required events involve disjoint sets
+of primes. On the last \(k\) bins use \(W=k-c\) to change the
+weight \(2^W\) to \(a^W\). By \eqref{eq:segment} their expected
+factor with the event imposed is
+\begin{equation}\label{eq:suffix}
+ \ll (2/a)^{k-c}D(k,0,c)
+ =2^{k(1-\delta)}v^c(1+c)(1+k)^{-3/2}.
+\end{equation}
+
+Fix \(r_0\) and take expectation over the first \(j\) bins,
+with \(E=E(j,b,0)\), \(W=w_j\).
+By the support length and Cauchy--Schwarz in space and probability,
+\begin{align*}
+ \mathbb E[{\bf1}_E\|G_{r_0r_*}\|_1]
+ &\le\left(\mathbb E\left[{\bf1}_E v^{-W}
+       (2C+\log(r_0r_*)/H)\right]\right)^{1/2}\\
+ &\hspace{1cm}\cdot
+       \left(\mathbb E[{\bf1}_E v^W\|G_{r_0r_*}\|_2^2]\right)^{1/2}.
+\end{align*}
+Since \(W=j+b\) on \(E\), the expectation under the first square root
+is at most a constant depending on \(C\) times
+\[
+ 2^j(1+\log r_0/H)(av)^{-j-b}D(j,b,0)
+\]
+by the first bound of \eqref{eq:segment}. By Plancherel,
+\eqref{eq:fourier} and the second bound of \eqref{eq:segment},
+the expectation under the second square root is
+\[
+ \ll T_0^2 D(j,b,0)
+       \int_{\mathbb R}|\widehat g(-u)|^2
+                 (1+|u|)^8(\log(3+|u|))^{C_1}\,du
+ \ll_g T_0^2 D(j,b,0).
+\]
+The integrals can be interchanged by nonnegativity.
+Average over \(r_0\) using \eqref{eq:small}. The identities
+\(\sqrt{2/(av)}=2/a\) and \(2^{a-1}(2/a)=2^{1-\delta}\)
+give a bound for the first \(j\) bins and the small primes of
+\begin{equation}\label{eq:prefix}
+ \ll_g H^{-1}2^{j(1-\delta)}
+          (av)^{-b/2}(1+b)(1+j)^{-3/2}.
+\end{equation}
+Independence permits multiplication of \eqref{eq:suffix}
+and \eqref{eq:prefix}. The sums over \(b,c\ge0\) converge because
+\(v<1<av\), as follows from \(1/2<\log 2<7/10<1/\sqrt2\).
+Also
+\[
+ \sum_{j=0}^n(1+j)^{-3/2}(1+n-j)^{-3/2}\ll (1+n)^{-3/2}
+\]
+by splitting at \(n/2\). This gives the first estimate in
+\eqref{eq:space} since \(2^n\asymp Y/H\). Replacing \(g\) by
+its derivatives gives the same bounds for the derivatives of \(G_r\).
+
+For the restriction to \(\mu(r)=0\), sum over \(p\) with \(B_p=l\ge2\).
+Removing \(p^l\) expresses \(G_r\) as the difference of two translates
+of \(G_{r/p^l}\) separated by \((\log p)/H\). In fact the exponents
+in \(d\) are zero and one, and those in \(r/d\) are \(l\) and \(l-1\).
+The norm of the difference is at most \((\log p)/H\) times the norm of
+the derivative. The law after removal is that of \(r\) conditioned on
+\(B_p=0\), which costs at most a factor \(1/(1-b_p)\ll1\) on
+nonnegative expectations. Use the unrestricted derivative bound
+and \(\sum_p(\log p)p^{-2+2/Y}\ll1\) with \eqref{eq:local}.
+This proves the second estimate and applies to derivatives as well.
+All bounds use only fixed support and finitely many derivative bounds.
+\end{proof}
+
+\section{Sampling by a prime factor}
+
+\begin{proof}[Proof of \cref{thm:central}]
+For a retained \(m=qr\), put \(s_m=\log(m/X)\). Split the divisors
+according to whether they contain \(q\). Since
+\(\log(qd)=L+s_m-\log(r/d)\), the sum in \eqref{eq:central}
+is the difference of two sums over \(d\mid r\). At
+\(x=(u_d(r)-L/2)/H\) the first kernel is \(H f(x)\) for
+\(u_d=\log d\), and the second is \(H f(\alpha-x)\) for
+\(u_d=\log(r/d)\), with \(\alpha=s_m/H\in[0,\log2]\).
+
+Take absolute values separately and a supremum over \(\alpha\)
+in the second sum so that the bound depends only on \(r\).
+For this supremum use the absolute value at zero plus the integral
+of the absolute parameter derivative over \([0,\log2]\).
+Divide \(f(x)\) and \(f(\alpha-x)\), or its parameter derivative,
+by \(1/2+Hx/L\) on \([-3,3]\) and extend by zero. These functions
+\(g\) form a bounded smooth family, since the denominator is at least
+\(1/5\) and the supports before division are in the interior.
+The expressions to estimate in expectation now have the form
+\begin{equation}\label{eq:mark}
+ \frac HL\left|\sum_{d\mid r}\mu(d) u_d(r)
+                  g\left(\frac{u_d(r)-L/2}H\right)\right|.
+\end{equation}
+
+Expand \(u_d(r)\) into terms \(k\log p\), with \(k\ge1\) the exponent
+in \(d\) or \(r/d\), respectively. For \(B_p=l\ge1\), let \(i=0,1\)
+be the exponent of \(p\) in a nonzero M\"obius summand. Then \(k=i\)
+in the first case and \(k=l-i\) in the second, omitting \(k=0\).
+Summing the other divisors before taking absolute values gives, up to sign,
+\[
+ G_{r/p^l}\left(\frac{L/2-k\log p}H\right).
+\]
+The expectation after removal of the prime power is bounded on
+nonnegative functions by \(1/(1-b_p)\) times the unrestricted expectation.
+Thus by \eqref{eq:local} the expectation of \eqref{eq:mark} is at most
+a constant times
+\[
+ \frac HL\,\mathbb E\int_{\mathbb R}|G_r(x)|\,d\nu(x),
+\]
+where \(\nu\) places mass \(k(\log p)p^{-l(1-1/Y)}\) at
+\((L/2-k\log p)/H\) for each of the indicated \(p,l,i\) with
+\(\log p\le Y\).
+
+Every unit interval has mass \(O(H)\). For \(l=1\) this follows by
+summing \((\log p)/p\) over a logarithmic range of length \(H\)
+in \(O(H)\) dyadic intervals, using \eqref{eq:cheb} and
+\(p^{1/Y}\le e\). For \(l\ge2\) the entire mass is
+\[
+ \ll\sum_p\sum_{l\ge2}l(\log p)p^{-l(1-1/Y)}\ll1.
+\]
+On each unit interval the supremum of \(|G_r|\) is bounded by the
+integral of \(|G_r|+|G_r'|\) there, by the fundamental theorem of
+calculus. Consequently \cref{prop:space} bounds the expectation of
+\eqref{eq:mark} by
+\begin{equation}\label{eq:sample}
+ \ll_g \frac{H^2}L U(Y,H).
+\end{equation}
+If \(\mu(m)=0\), then \(\mu(r)=0\). The terms with \(l\ge2\)
+already save \(1/H\) by their bounded mass. For \(l=1\) a square
+factor must remain after removal, so the restricted estimate in
+\eqref{eq:space} gives the same saving.
+
+Apply \cref{lem:transfer}. With \(z=L/Y\), the bound for one band
+after division by \(K(h)X/L\) is
+\[
+ \ll_f e^{-z}
+ \begin{cases}
+ R(H/Y),&Y\ge H,\\
+ (H/Y)^2,&Y<H .
+ \end{cases}
+\]
+It has the extra factor \(1/H\) in the restricted case. For \(Y\ge H\),
+\[
+ R(H/Y)/R(H/L)\le z^\delta(1+|\log z|)^{3/2}.
+\]
+For \(Y<H\) we have \(z>L/H\), giving exponential decay in \(L/H\)
+after summation. The values of \(z\) double starting above \(1/2\),
+so the total is \(O_f(R(H/L))\), with the same extra saving when
+required. The discarded sets are negligible.
+\end{proof}
+
+\section{Reflection and the unsigned mean}
+
+Throughout this section \(h\) is even. Write
+\(U_h=X\mathfrak S_h/L\). The ratio \(\mathfrak S_h/K(h)\) is bounded
+above and below by positive constants, since it is the product of
+\(1-1/(p-1)^2\) over odd primes not dividing \(h\).
+For \(0\le s\le\log 2\) set
+\[
+ A_{H,s}(m)=\sum_{d\mid m}\mu(d)F_H(L/2-\log d+s).
+\]
+
+\begin{lemma}\label{lem:move}
+Uniformly for \(1\le H\le L/10\),
+\begin{align}
+ \sum_{m\in\mathcal M_h}|A_H(m)| &\ll_\psi U_h, \label{eq:abs}\\
+ \sum_{\substack{m\in\mathcal M_h\\ \mu(m)=0}}|A_H(m)|
+ +\sum_{m\in\mathcal M_h}\sup_{0\le s\le\log2}|A_{H,s}(m)-A_H(m)|
+ &\ll_\psi U_h R(H/L)/H. \label{eq:move}
+\end{align}
+For \(H\le W\le L/20\) we also have
+\begin{equation}\label{eq:compare}
+ \sum_{m\in\mathcal M_h}|A_H(m)-A_W(m)|\ll_\psi U_h R(W/L).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with \(L/40\le T\le L/10\). For a retained \(m=qr\) split off
+\(q\) as before, and write \(x=u_d(r)/L\in[0,2]\).
+With \(s_m=\log(m/X)\), the two kernels in \(A_{T,s}\) are
+\[
+ F_T(L/2-Lx+s),\qquad F_T(-L/2+Lx+s-s_m).
+\]
+After division by \(L\) these are translates, by amounts of modulus at
+most \((\log 2)/L\), of \(F_{T/L}(1/2-x)\) and
+\(F_{T/L}(-1/2+x)\). Multiply the latter functions by a fixed smooth
+compact cutoff equal to one on \([-2,3]\). They form a bounded smooth
+family, and the translations stay in the range where this cutoff does
+not alter their values at the required arguments.
+
+Thus the sums are bounded using \(L\) times the spatial supremum in
+\cref{prop:space} at scale \(L\). This supremum is bounded by the
+\(L^1\) norm of the spatial derivative because the functions are compactly
+supported. A derivative in \(s\) removes the factor \(L\) and replaces
+the kernel by a derivative up to sign. Since \(U(Y,L)\ll1/Y\) for the
+bands in \eqref{eq:bands}, \eqref{eq:transfer} and
+\(\sum_Y e^{-L/Y}Y^{-2}\ll L^{-2}\) give \(O_\psi(U_h)\)
+for the sum of absolute values of \(A_T\). With the square restriction
+or with a derivative in \(s\) the bound is \(O_\psi(U_h/L)\).
+Integration of the absolute derivative controls the translation in
+\eqref{eq:move}. The discarded sets have negligible cost.
+
+For \(1\le T\le T'\le 2T\) with \(T'\le L/20\),
+the difference \(F_T-F_{T'}\) is supported in \([T,2T']\).
+In the variable \(x=(\log d-L/2)/(2T')\) put
+\[
+ f_s(x)=\frac{F_T(-2T'x+s)-F_{T'}(-2T'x+s)}{2T'} .
+\]
+These functions and \(2T'\partial_s f_s\) form bounded smooth families
+supported in \([-2,2]\), since \(1/2\le T/T'\le1\) and
+\(0\le s\le\log 2\). By \cref{thm:central} at scale \(2T'\),
+the absolute sum of \(A_T-A_{T'}\) costs \(O_\psi(U_h R(T'/L))\).
+Here \(R(2T'/L)\ll R(T'/L)\).
+A square restriction saves \(1/T'\), and so does differentiation in
+\(s\) for the translated difference. For the translation cost, integrate
+the absolute parameter derivative over \([0,\log 2]\) before summing.
+
+For \(H<L/40\) double it until first reaching \(L/40\) and telescope to
+this last scale. The sum of \(R(T'/L)\) is bounded by a constant times
+its last term since \(\delta>0\). The sum of \(R(T'/L)/T'\) is
+\(O(R(H/L)/H)\), since at \(T'=2^iH\) the ratio to \(R(H/L)/H\)
+is at most \(2^{-i(1-\delta)}(1+i\log 2)^{3/2}\).
+Also \(1/L\ll R(H/L)/H\), since
+\(t^{1-\delta}(1+\log(1/t))^{3/2}\) is bounded for \(0<t\le1\).
+This proves \eqref{eq:abs} and \eqref{eq:move}. Stopping at \(W\)
+with a final step of ratio at most two gives \eqref{eq:compare}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sign}]
+For \(m>1\), inclusion-exclusion gives
+\[
+ \Lambda(m)=\sum_{d\mid m}\mu(d)(L/2-\log d).
+\]
+The constant term cancels and the coefficient of \(\log p\) is one
+if \(p\) is the only prime factor, zero otherwise.
+Write \(t=F_H(t)-F_H(-t)+t\psi(t/H)\) by evenness of \(\psi\).
+For squarefree \(m\) we have \(\mu(m/k)=\sigma(m)\mu(k)\)
+for \(k\mid m\). Reflecting the second term by \(k=m/d\) yields
+\begin{equation}\label{eq:reflect}
+ \Lambda(m)=A_H(m)-\sigma(m)A_{H,s_m}(m)
+ +\sum_{d\mid m}\mu(d)H f\left(\frac{\log d-L/2}H\right),
+ \qquad f(x)=-x\psi(x),
+\end{equation}
+since \(\log d-L/2=L/2-\log k+s_m\).
+The central term satisfies \eqref{eq:central}. Use \eqref{eq:move}
+for the translation and for the cost of \(A_H\) on nonsquarefree \(m\).
+The total von Mangoldt weight of powers of exponent at least two is
+\(O(\sqrt X L^2)\), by counting bases up to \(\sqrt{2X}\) and \(O(L)\)
+possible exponents. This proves \eqref{eq:approx}.
+
+We next show that
+\begin{equation}\label{eq:unsigned}
+ U_h^{-1}\sum_{m\in\mathcal M_h} A_H(m)=1+o(1)
+\end{equation}
+uniformly in \(H,h\). Fix \(0<\eta<1/20\) and start with
+\(\eta L\le H\le L/10\). Write \(F_H(L/2-\log d)=L f(\log d/L)\),
+where now \(f(x)=F_{H/L}(1/2-x)\) for \(x\ge-1\), extended smoothly
+to vanish below \(-2\) by a fixed cutoff. For fixed \(\eta\)
+these functions form a bounded smooth family.
+
+The only prime distribution input is the classical Bombieri--Vinogradov
+theorem, in the level of distribution formulation discussed
+in~\cite{Polymath}. The prime counting form we use is that for fixed
+\(0<\theta<1/2\) and \(A>0\),
+\[
+ \sum_{d\le x^\theta}\max_{(b,d)=1}
+ \left|\#\{p\le x:p\equiv b\bmod d\}
+       -\frac1{\varphi(d)}\int_2^x\frac{dt}{\log t}\right|
+ \ll_{\theta,A}\frac x{(\log x)^A}.
+\]
+Every \(m\in\mathcal M_h\) is coprime to \(h\) since \(m-h>X/2\ge|h|\)
+is prime. Apply the theorem at \(X-h\) and \(2X-h\), both comparable
+with \(X\), with \(A=4\) and \(\theta=1/2-\eta/2\).
+The reduced class is \(-h\bmod d\), and all moduli are below
+\(X^{1/2-\eta}\). Each coefficient is \(O_\psi(L)\). We obtain
+\begin{equation}\label{eq:ap}
+ \sum_{m\in\mathcal M_h}A_H(m)=
+ I_h L\sum_{(d,h)=1}\frac{\mu(d)}{\varphi(d)}f(\log d/L)
+     +O_{\eta,\psi}(X/L^3),\qquad
+ I_h=\int_{X-h}^{2X-h}\frac{dt}{\log t}\sim X/L .
+\end{equation}
+
+For \(\Re w>0\), absolute convergence gives
+\begin{align*}
+ Z_h(w)&=\sum_{(d,h)=1}\frac{\mu(d)d^{-w}}{\varphi(d)}
+ =\frac{C(w)}{\zeta(1+w)}
+    \prod_{\substack{p\mid h\\p>2}}(1-p^{-w}/(p-1))^{-1},\\
+ C(w)&=\frac1{1-2^{-1-w}}\prod_{p>2}
+         \frac{1-p^{-w}/(p-1)}{1-p^{-1-w}} .
+\end{align*}
+The odd factors of \(C\) are \(1+O(p^{-2})\) uniformly for
+\(\Re w\ge0\), so \(C\) is continuous at zero with
+\(C(0)=\mathfrak S_2\). Divide the finite product in \(Z_h\)
+by its value at zero. Each normalized factor has modulus at most
+one and differs from one by at most \(|w|(\log p)/(p-2)\), since
+\(|1-p^{-w}|\le |w|\log p\). The normalized product thus differs
+from one by \(O(|w|\log L)\) by telescoping. Indeed
+\(\sum_{p\mid h}(\log p)/p\ll\log L\) by \eqref{eq:cheb} up to \(L\)
+and \(\sum_{p\mid h}\log p\le L\) for the remaining bound.
+
+Set \(J(x)=e^x f(x)\). Fourier inversion writes the coefficient of \(I_h\)
+in \eqref{eq:ap}, divided by \(\mathfrak S_h\), as
+\[
+ \frac1{2\pi}\int_{\mathbb R}\widehat J(u)
+       \frac{L Z_h((1-iu)/L)}{\mathfrak S_h}\,du.
+\]
+The absolute series on \(\Re w=1/L\) is \(O(L)\) by comparing
+\(1+p^{-1/L}/(p-1)\) at odd primes with the corresponding factors of
+\(\zeta(1+1/L)\), up to ratios \(1+O(p^{-2})\). This justifies
+interchange. For bounded \(u\), the factor multiplying \(\widehat J(u)\)
+inside the integral tends to \(1-iu\) uniformly in \(h\), by the pole
+expansion and the normalized product estimate. For \(|(1-iu)/L|\)
+small it is \(O(1+|u|)\), and otherwise it is
+\(O(L^2)=O((1+|u|)^2)\) by the absolute series. The transforms have
+uniform rapid decay for fixed \(\eta\). By bounding the tails uniformly
+and then passing to the limit on bounded intervals, the integral with
+its prefactor is
+\[
+ J(0)-J'(0)+o_{\eta,\psi}(1)=-f'(0)+o_{\eta,\psi}(1)=1+o_{\eta,\psi}(1).
+\]
+This proves \eqref{eq:unsigned} in the initial range.
+For \(H<\eta L\), \eqref{eq:compare} with \(W=\eta L\) gives a
+limiting upper bound \(O_\psi(R(\eta))\) for the absolute error in
+\eqref{eq:unsigned}. Let \(\eta\) decrease to zero to get full uniformity.
+
+Finally \cref{lem:sieve} at \(r=1,N=X\) gives \(\Pi_h(X)\ll U_h/L\).
+Thus replacing each prime logarithm by \(L\) costs \(O(U_h/L)\) in the
+von Mangoldt sum, and higher powers are negligible. Summing
+\eqref{eq:approx} and using \eqref{eq:unsigned} gives
+\eqref{eq:criterion}. Since \(R(H/L)\to0\) for \(H=o(L)\), the
+equivalence follows in both directions.
+\end{proof}
+
+\section{The exact square root cutoff}
+
+\begin{proof}[Proof of \cref{cor:exact}]
+At \(H=1\) the difference \(A_0-A_1\) is the central sum for
+\(f(x)=(-x)_+\psi(x)\). Its corner at zero requires a change to
+the use of spatial derivatives. We only need the unrestricted bound.
+
+At \(H=1\) the first estimate in \eqref{eq:space} holds also for
+compactly supported piecewise smooth \(g\) of bounded variation,
+uniformly for bounded support, supremum and total variation.
+Indeed \(Y>1\), and the only possible small prime in \(r_0\) is 2.
+Its Fourier factor has modulus at most two, and
+\(\mathbb E(1+\log r_0)\ll1\) by \eqref{eq:local}.
+In the first \(j\) bins the Plancherel integral in the proof of
+\cref{prop:space} therefore needs only the bound
+\[
+ \int_{\mathbb R}|\widehat g(-u)|^2(\log(3+|u|))^{C_1}\,du\ll1.
+\]
+This holds since integration by parts, including the jumps, gives
+\(\widehat g(u)\ll(1+|u|)^{-1}\). All the other estimates for the
+unrestricted norm use only support and translations.
+In particular for continuous piecewise smooth \(g\) with bounded
+piecewise derivative of bounded variation, both \(G_r\) and its
+almost everywhere derivative satisfy the unrestricted \(L^1\) estimate.
+The sum is absolutely continuous on compact intervals and its derivative
+is the corresponding sum for \(-g'\).
+
+In the first choice \(u_d=\log d\) use the sampling proof with
+\(g(x)=f(x)/(1/2+x/L)\) on \([-2,2]\), zero elsewhere.
+For \(u_d=\log(r/d)\), put \(\alpha=s_m\), \(x=u_d-L/2-\alpha\), and
+\[
+ g_\alpha(x)=\frac{f(-x)}{1/2+(x+\alpha)/L}\qquad(|x|\le2),
+\]
+extended by zero. Then \((u_d/L)g_\alpha(x)=f(\alpha-u_d+L/2)\).
+Both \(g_\alpha\) and its parameter derivative, which differentiates
+only the denominator, have the required continuity and uniformly
+bounded first spatial derivatives of bounded variation on the pieces,
+with bounded jumps of those derivatives.
+
+After expanding \(u_d\) as in \eqref{eq:mark}, a sampling point \(t\)
+now evaluates \(G_{r,\alpha}(t+\alpha)\), where the second subscript
+indicates the kernel \(g_\alpha\) after the prime power has been removed.
+For \(t\) in a unit interval \(I\), set \(I'=I+[0,\log2]\).
+Taking the parameter derivative at a fixed spatial point gives
+\[
+ \sup_{\substack{t\in I\\0\le\alpha\le\log2}}|G_{r,\alpha}(t+\alpha)|
+ \le \sup_{z\in I'}|G_{r,0}(z)|
+   +\int_0^{\log2}\sup_{z\in I'}|\partial_\beta G_{r,\beta}(z)|\,d\beta .
+\]
+Each supremum on the right is bounded by the integral on \(I'\) of
+the absolute value plus the absolute spatial derivative. For a partition
+into unit intervals the enlarged intervals have bounded overlap.
+The sampling masses are \(O(1)\) per unit interval as before.
+Thus \eqref{eq:sample} at \(H=1\) and the same band summation give
+\[
+ \sum_{m\in\mathcal M_h}|A_0(m)-A_1(m)|\ll_\psi U_h R(1/L).
+\]
+Apply \cref{thm:sign} at \(H=1\) and use \(|\sigma|\le1\) and
+\(|1-\sigma|\le2\). We can fix \(\psi\) once for the corollary.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item For \(h=2\), can the signed mean in \cref{cor:exact}, normalized
+by \(X\mathfrak S_2/L\), be bounded above by a constant less than one
+for all large \(X\)? This would already give a positive lower bound
+of the expected order for twin primes. The progression estimate here
+evaluates only the unsigned mean.
+\item Is \eqref{eq:central} of the correct order for some fixed smooth
+kernel and shift? The use of the triangle inequality on the last
+prime factors leaves open the possibility of further cancellation.
+\item Can one obtain a corresponding estimate for an interval indicator
+of logarithmic width one? The spatial integral admits a function of
+bounded variation, but the sampling step also uses its derivative.
+\item Can one give an explicit rate for the \(o(1)\) in \eqref{eq:criterion}
+at the exact square root cutoff? The comparison in \eqref{eq:compare}
+takes a limit at each fixed positive proportion of \(L\).
+\item How short can the interval for \(m\) be while retaining the
+normalized absolute estimate? The upper sieve in \cref{lem:transfer}
+uses an interval of length \(X/r\) for the largest prime.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak central-divisor-sums-and-a-\allowbreak square-root-criterion-for-prime-pairs}.\par}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the twin prime conjecture was taken, and directed the work of the agents.
+Results known before this work are those of Ford, Maynard, Polymath, Bombieri and Vinogradov, and the author, as cited; the improved central divisor estimate with its uniform square root criterion and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort ultra)
+developed the spatial sampling argument, the split at a maximum of the prime counts and the treatment of the exact cutoff, and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, derived the spatial localization, developed the reverse ordering of intervals for the Poisson bound and the frequency estimate for the exact cutoff, and checked the uniform signed criterion,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[F]{Ford} K.~Ford, \emph{The distribution of integers with a divisor in a given interval},
+Ann. of Math. (2) \textbf{168} (2008), 367--433.
+\url{https://doi.org/10.4007/annals.2008.168.367}.
+\bibitem[M]{Maynard} J.~Maynard, \emph{Small gaps between primes},
+Ann. of Math. (2) \textbf{181} (2015), 383--413.
+\url{https://doi.org/10.4007/annals.2015.181.1.7}, arXiv:1311.4600.
+\bibitem[P]{Polymath} D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
+Res. Math. Sci. \textbf{1} (2014), article 12, arXiv:1407.4897.
+\bibitem[FI]{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. \textbf{57},
+Amer. Math. Soc., Providence, RI, 2010. \url{https://doi.org/10.1090/coll/057}.
+\bibitem[GPY]{GPY} D.~A.~Goldston, J.~Pintz and C.~Y.~Y\i ld\i r\i m, \emph{Primes in tuples I},
+Ann. of Math. (2) \textbf{170} (2009), 819--862. \url{https://doi.org/10.4007/annals.2009.170.819}.
+\bibitem[HL]{HL} G.~H.~Hardy and J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression
+of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70. \url{https://doi.org/10.1007/BF02403921}.
+\bibitem[HT]{HT} R.~R.~Hall and G.~Tenenbaum, \emph{Divisors}, Cambridge Tracts in Math. \textbf{90}, Cambridge Univ.
+Press, 1988. \url{https://doi.org/10.1017/CBO9780511566004}.
+\bibitem[MR]{MR} K.~Matom\"aki and M.~Radziwi\l\l, \emph{Multiplicative functions in short intervals},
+Ann. of Math. (2) \textbf{183} (2016), 1015--1056. \url{https://doi.org/10.4007/annals.2016.183.3.6}.
+\bibitem[S]{T01} Y.~Shmalo, \emph{A central divisor estimate and a criterion for twin primes}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25154155}.
+\bibitem[T]{Tao} T.~Tao, \emph{The logarithmically averaged Chowla and Elliott conjectures for two-point
+correlations}, arXiv:1509.05422.
+\bibitem[Z]{Zhang} Y.~Zhang, \emph{Bounded gaps between primes}, Ann. of Math. (2) \textbf{179} (2014), 1121--1174.
+\url{https://doi.org/10.4007/annals.2014.179.3.7}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
