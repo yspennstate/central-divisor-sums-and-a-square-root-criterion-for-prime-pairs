@@ -88,7 +88,11 @@ methods. Signed correlations of the M\"obius function at two shifts are
 controlled with logarithmic averaging by Tao~\cite{Tao}, using the
 short interval theorem of Matom\"aki and Radziwi\l\l~\cite{MR} and its averaged two-point form due to Matom\"aki, Radziwi\l\l\ and Tao~\cite{MRT}; the
 divisor structure behind Ford's estimate is treated in the book of Hall
-and Tenenbaum~\cite{HT}.
+and Tenenbaum~\cite{HT}. At primes shifted by two, L\"u, Wang and Wu prove in a preprint~\cite{LWW} that
+\(\sum_{p\le x}\mu(p+2)=o(\pi(x))\); the moment in our criterion carries a divisor weight
+and is not covered by that result. Lichtman~\cite{Lichtman} proves the same cancellation on average over shifts \(h\le H\), provided \(\log H/\log\log x\to\infty\).
+
+Corollary~\ref{cor:exact} has the form of the reflected sum of Murty and Vatwani~\cite[Section~4]{MV}, with the cut placed at \(\sqrt X\). They evaluate the complementary sum under the Elliott--Halberstam conjecture for primes at a level \(x^\theta\), and the reflected sum under an Elliott--Halberstam hypothesis for \(\Lambda(n)\mu(n+h)\) at level \(x^{1-\theta}\) \cite[Theorem~1.1]{MV}. Here no distribution hypothesis is used: Theorem~\ref{thm:central} controls the divisors near \(\sqrt X\). Huang and Li~\cite{HuangLi} prove the analogue of the theorem of Murty and Vatwani for Goldbach's problem, and Vatwani~\cite{Vat} formulates analogues of Chowla's conjecture in arithmetic progressions and relates them to the twin prime problem.
 Our unconditional estimates isolate a signed moment whose cancellation
 would give the expected prime pair count. We do not establish that cancellation.
 
@@ -1054,7 +1058,7 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the twin prime conjecture was taken, and directed the work of the agents.
-Results known before this work are those of Ford~\cite{Ford}, Ford, Gabdullin and Pratt~\cite{FGP}, Maynard~\cite{Maynard}, Polymath~\cite{Polymath}, Bombieri~\cite{Bombieri}, Vinogradov~\cite{Vinogradov}, Tao~\cite{Tao}, Matom\"aki, Radziwi\l\l\ and Tao~\cite{MRT}, and the author~\cite{T01}; the improved central divisor estimate with its uniform square root criterion and its proof are new. Over a hundred AI
+Results known before this work are those of Ford~\cite{Ford}, Ford, Gabdullin and Pratt~\cite{FGP}, Maynard~\cite{Maynard}, Polymath~\cite{Polymath}, Bombieri~\cite{Bombieri}, Vinogradov~\cite{Vinogradov}, Tao~\cite{Tao}, Matom\"aki, Radziwi\l\l\ and Tao~\cite{MRT}, Murty and Vatwani~\cite{MV}, Vatwani~\cite{Vat}, Huang and Li~\cite{HuangLi}, Lichtman~\cite{Lichtman}, L\"u, Wang and Wu~\cite{LWW}, and the author~\cite{T01}; the improved central divisor estimate and its proof are new, and so is its use to place the cut of Murty and Vatwani at the square root without a distribution hypothesis. Over a hundred AI
 agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
 the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
@@ -1078,18 +1082,27 @@ Ann. of Math. (2) \textbf{170} (2009), 819--862. \url{https://doi.org/10.4007/an
 of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70. \url{https://doi.org/10.1007/BF02403921}.
 \bibitem[HT]{HT} R.~R.~Hall and G.~Tenenbaum, \emph{Divisors}, Cambridge Tracts in Math. \textbf{90}, Cambridge Univ.
 Press, 1988. \url{https://doi.org/10.1017/CBO9780511566004}.
+\bibitem[HuL]{HuangLi} J.-J.~Huang and H.~Li, \emph{On the connection between the Goldbach conjecture and the Elliott--Halberstam conjecture}, in Combinatorial and Additive Number Theory IV, Springer Proc. Math. Stat., Springer, 2021, 323--346. \url{https://doi.org/10.1007/978-3-030-67996-5_17} (arXiv:2005.03811).
+
+\bibitem[Li]{Lichtman} J.~D.~Lichtman, \emph{Averages of the M\"obius function on shifted primes}, Q. J. Math. \textbf{73} (2022), 729--757. \url{https://doi.org/10.1093/qmath/haab054}
+
+\bibitem[LWW]{LWW} G.~L\"u, Z.~Wang and J.~Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, arXiv:2610.20242 (2026). \url{https://arxiv.org/abs/2610.20242}.
 \bibitem[M]{Maynard} J.~Maynard, \emph{Small gaps between primes},
 Ann. of Math. (2) \textbf{181} (2015), 383--413.
 \url{https://doi.org/10.4007/annals.2015.181.1.7}, arXiv:1311.4600.
 \bibitem[MR]{MR} K.~Matom\"aki and M.~Radziwi\l\l, \emph{Multiplicative functions in short intervals},
 Ann. of Math. (2) \textbf{183} (2016), 1015--1056. \url{https://doi.org/10.4007/annals.2016.183.3.6}.
 \bibitem[MRT]{MRT} K.~Matom\"aki, M.~Radziwi\l\l\ and T.~Tao, \emph{An averaged form of Chowla's conjecture}, Algebra Number Theory \textbf{9} (2015), 2167--2196. \url{https://doi.org/10.2140/ant.2015.9.2167}.
+\bibitem[MV]{MV} M.~R.~Murty and A.~Vatwani, \emph{Twin primes and the parity problem}, J. Number Theory \textbf{180} (2017), 643--659. \url{https://doi.org/10.1016/j.jnt.2017.05.011}
+
 \bibitem[P]{Polymath} D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
 Res. Math. Sci. \textbf{1} (2014), article 12, arXiv:1407.4897.
 \bibitem[S]{T01} Y.~Shmalo, \emph{A central divisor estimate and a criterion for twin primes}, Zenodo, 2026.
 \url{https://doi.org/10.5281/zenodo.25154155}.
 \bibitem[T]{Tao} T.~Tao, \emph{The logarithmically averaged Chowla and Elliott conjectures for two-point
 correlations}, arXiv:1509.05422.
+\bibitem[Va]{Vat} A.~Vatwani, \emph{Variants of equidistribution in arithmetic progression and the twin prime conjecture}, Math. Z. \textbf{293} (2018), 285--317. \url{https://doi.org/10.1007/s00209-018-2177-z}
+
 \bibitem[V]{Vinogradov} A.~I.~Vinogradov, \emph{The density hypothesis for Dirichlet $L$-series}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 903--934. \url{https://www.mathnet.ru/eng/izv3080}, Zbl 0128.04205.
 \bibitem[Z]{Zhang} Y.~Zhang, \emph{Bounded gaps between primes}, Ann. of Math. (2) \textbf{179} (2014), 1121--1174.
 \url{https://doi.org/10.4007/annals.2014.179.3.7}.
