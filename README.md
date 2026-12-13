@@ -8,4 +8,4 @@ Let \(L=log X\) and \(1le |h|le X/2\). On integers \(X<mle2X\) with \(m-h\) prim
 
 Paper: [central-divisor-sums-and-a-square-root-criterion-for-prime-pairs.pdf](central-divisor-sums-and-a-square-root-criterion-for-prime-pairs.pdf)
 
-DOI: [10.5281/zenodo.25156427](https://doi.org/10.5281/zenodo.25156427)
+DOI: [10.5281/zenodo.25156426](https://doi.org/10.5281/zenodo.25156426)
